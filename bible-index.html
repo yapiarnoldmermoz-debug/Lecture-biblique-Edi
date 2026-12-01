@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2347">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="bible-manifest.json">
+<link rel="icon" href="bible-icon-192.png">
+<link rel="apple-touch-icon" href="bible-icon-192.png">
+<title>Lecture biblique - 12 semaines</title>
+<style>
+:root{--navy:#0f2347;--navy2:#1d3f7a;--gold:#e8b020;--gold2:#b8860b;--bg1:#eef3fb;--bg2:#fbf5e6;--card:#fff;--ink:#1b2236;--mut:#5d6679;--line:#dfe3ee;--ac:#1e5aa8;--nac:#1e5aa8}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--ink);font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.35}
+.hero{background:radial-gradient(ellipse at 50% 0%,#2a56a3 0%,var(--navy2) 35%,var(--navy) 100%);color:#fff;text-align:center;padding:18px 16px 26px;border-radius:0 0 28px 28px;box-shadow:0 10px 30px rgba(15,35,71,.35);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.35}
+.hero:before{width:180px;height:180px;background:var(--gold);left:-60px;top:-50px}
+.hero:after{width:200px;height:200px;background:#4aa3ff;right:-70px;bottom:-80px}
+.hero>*{position:relative;z-index:1}
+h1{margin:0;font-size:30px;letter-spacing:.5px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.sub{margin:4px 0 0;color:#cfdcf5}
+.stage{perspective:700px;height:140px;display:flex;justify-content:center;align-items:center;margin-top:6px}
+.cross{position:relative;width:70px;height:112px;transform-style:preserve-3d;animation:spin 10s linear infinite}
+.cross i{position:absolute;left:0;top:0;width:70px;height:112px}
+.cross i:before{content:"";position:absolute;left:28px;top:0;width:14px;height:112px;background:var(--c);border-radius:3px}
+.cross i:after{content:"";position:absolute;left:8px;top:30px;width:54px;height:14px;background:var(--c);border-radius:3px}
+.glow{width:90px;height:14px;margin:-8px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(232,176,32,.55),transparent 70%);animation:pulse 3s ease-in-out infinite}
+@keyframes spin{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
+@keyframes pulse{50%{transform:scaleX(.7);opacity:.6}}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:-6px 0 14px;perspective:900px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 6px 14px rgba(30,60,120,.10);transition:transform .25s;animation:rise .6s both}
+.stat:nth-child(2){animation-delay:.07s}.stat:nth-child(3){animation-delay:.14s}.stat:nth-child(4){animation-delay:.21s}
+.stat:active{transform:rotateX(8deg) translateZ(-6px)}
+.stat b{display:block;font-size:30px;color:var(--navy2)}
+.stat small{color:var(--mut)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) rotateX(-25deg)}to{opacity:1;transform:none}}
+.bar{height:12px;background:#e4e8f3;border-radius:8px;overflow:hidden;margin-top:6px;box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}
+.bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--ac),var(--gold),var(--ac));background-size:200% 100%;animation:shine 3s linear infinite;transition:width .5s}
+@keyframes shine{to{background-position:-200% 0}}
+.nwrap{perspective:900px;margin-bottom:14px}
+.next{background:var(--nac);background:linear-gradient(135deg,var(--nac),color-mix(in srgb,var(--nac) 55%,#0f2347));color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 14px 28px rgba(15,35,71,.30),inset 0 1px 0 rgba(255,255,255,.3);transform-style:preserve-3d;transition:transform .15s ease-out;position:relative;overflow:hidden}
+.next:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.next small{opacity:.85;display:block;transform:translateZ(14px)}
+.next h2{margin:4px 0;font-size:30px;transform:translateZ(30px);text-shadow:0 3px 8px rgba(0,0,0,.3)}
+.next div{transform:translateZ(18px)}
+.next button{margin-top:10px;font:inherit;font-weight:bold;font-size:19px;color:#3a2a00;background:linear-gradient(180deg,#ffd45a,var(--gold));border:0;border-radius:12px;padding:10px 20px;cursor:pointer;box-shadow:0 5px 0 var(--gold2),0 10px 14px rgba(0,0,0,.25);transform:translateZ(36px);transition:transform .1s,box-shadow .1s}
+.next button:active{transform:translateZ(36px) translateY(4px);box-shadow:0 1px 0 var(--gold2),0 3px 6px rgba(0,0,0,.25)}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tab{border:2px solid var(--c);background:#fff;color:var(--c);font:inherit;font-weight:bold;padding:6px 10px;border-radius:10px;cursor:pointer;min-width:54px;box-shadow:0 3px 0 var(--c);transition:transform .12s,box-shadow .12s}
+.tab:active{transform:translateY(3px);box-shadow:0 0 0 var(--c)}
+.tab.on{background:var(--c);color:#fff;transform:translateY(-2px) scale(1.06)}
+.wkw{perspective:1100px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(30,60,120,.12);transform-origin:50% 0}
+.wk.flip{animation:flip .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{opacity:0;transform:rotateY(-35deg) translateZ(-40px)}to{opacity:1;transform:none}}
+.wk h3{margin:0;padding:12px 16px;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#0f2347));color:#fff;font-size:22px;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+.verse{background:linear-gradient(90deg,#fff3c9,#fffaf0);padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;cursor:pointer}
+.verse small{display:block;color:var(--mut);font-size:14px}
+.row{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);cursor:pointer;transition:background .3s,transform .12s;position:relative}
+.row:active{transform:perspective(600px) translateZ(-8px) scale(.99)}
+.row .n{color:var(--mut);font-size:14px;min-width:46px}
+.row .t{flex:1}.row .t small{display:block;color:var(--mut);font-size:15px}
+.row.done{background:linear-gradient(90deg,#e6f5e8,#f4fbf5)}
+.row.done .t b{text-decoration:line-through;color:var(--mut)}
+.row.cur{box-shadow:inset 5px 0 0 var(--gold);background:#fffbea}
+.row.just{animation:pop .5s}
+@keyframes pop{0%{transform:perspective(600px) rotateX(-40deg);opacity:.4}60%{transform:perspective(600px) rotateX(10deg) scale(1.02)}100%{transform:none;opacity:1}}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:28px;height:28px;flex:none;border:2.5px solid var(--ac);border-radius:9px;background:#fff;cursor:pointer;display:grid;place-items:center;margin:0;box-shadow:0 3px 0 rgba(0,0,0,.12);transition:background .2s}
+input[type=checkbox]:checked{background:linear-gradient(135deg,#43b05a,#2e7d32);border-color:#2e7d32;animation:flipc .5s}
+input[type=checkbox]:checked:after{content:"✓";color:#fff;font-weight:bold;font-size:20px;line-height:1}
+@keyframes flipc{from{transform:rotateY(180deg) scale(.6)}to{transform:none}}
+.how{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 8px 20px rgba(30,60,120,.10)}
+.how h2{margin:0 0 6px;font-size:22px;color:var(--navy2)}
+.how ol{margin:6px 0;padding-left:22px}
+.tools{margin-top:18px;text-align:center}
+.tools button{font:inherit;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;color:var(--mut)}
+.tip{margin-top:14px;text-align:center;color:var(--mut);font-style:italic}
+.conf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:50}
+.conf span{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>Lecture biblique</h1>
+  <p class="sub">12 semaines, un passage par jour, environ 20 à 30 minutes</p>
+  <div class="stage"><div class="cross" id="cross"></div></div>
+  <div class="glow"></div>
+</div>
+
+<div class="wrap" id="wrap">
+<div class="stats">
+  <div class="stat">Progression totale<b id="pTot">0 %</b><div class="bar"><i id="bTot"></i></div></div>
+  <div class="stat">Cette semaine<b id="pSem">0 %</b><div class="bar"><i id="bSem"></i></div></div>
+  <div class="stat">Jours lus<b id="cnt">0</b><small>sur 84</small></div>
+  <div class="stat">Versets appris<b id="vcnt">0</b><small>sur 12</small></div>
+</div>
+
+<div class="nwrap"><div class="next" id="next"></div></div>
+<div class="tabs" id="tabs"></div>
+<div class="wkw"><div class="wk" id="wk"></div></div>
+
+<div class="how">
+  <h2>Ma méthode en 3 questions</h2>
+  <ol>
+    <li>Que dit ce texte ? Je le résume en une phrase.</li>
+    <li>Qu'est-ce que j'apprends sur Dieu, sur Jésus ou sur moi ?</li>
+    <li>Qu'est-ce que je mets en pratique aujourd'hui ?</li>
+  </ol>
+  <p style="margin:6px 0 0">Avant de lire, je prie en quelques mots pour demander à Dieu de m'aider à comprendre. Chaque semaine, je recopie le verset dans un cahier et je l'apprends par cœur.</p>
+</div>
+
+<div class="tools"><button id="reset">Tout remettre à zéro</button></div>
+<p class="tip">Un jour raté n'est pas grave : reprends au passage suivant, sans rattraper.</p>
+</div>
+
+<script>
+const W=[
+{t:"Évangile de Jean (chapitres 1 à 7)",v:"Jean 3.16",d:[
+["Jean 1","Jésus, la Parole de Dieu qui devient homme"],["Jean 2","Le premier miracle, aux noces de Cana"],["Jean 3","Nicodème et la nouvelle naissance"],["Jean 4","La femme samaritaine au puits"],["Jean 5","La guérison près de la piscine"],["Jean 6","Jésus, le pain de vie"],["Jean 7","Jésus à la fête des Tentes"]]},
+{t:"Évangile de Jean (chapitres 8 à 14)",v:"Jean 14.6",d:[
+["Jean 8","Jésus, la lumière du monde"],["Jean 9","La guérison de l'aveugle de naissance"],["Jean 10","Jésus, le bon berger"],["Jean 11","La résurrection de Lazare"],["Jean 12","L'entrée à Jérusalem"],["Jean 13","Jésus lave les pieds de ses disciples"],["Jean 14","Le chemin, la vérité et la vie"]]},
+{t:"Évangile de Jean (chapitres 15 à 21)",v:"Jean 15.5",d:[
+["Jean 15","La vigne et les sarments"],["Jean 16","La promesse du Saint-Esprit"],["Jean 17","La prière de Jésus pour les siens"],["Jean 18","L'arrestation et le procès"],["Jean 19","La croix"],["Jean 20","La résurrection"],["Jean 21","Pierre est rétabli"]]},
+{t:"La Genèse",v:"Genèse 1.1",d:[
+["Genèse 1","La création du monde"],["Genèse 2","L'homme, la femme et le jardin d'Éden"],["Genèse 3","La chute : le péché entre dans le monde"],["Genèse 12","Dieu appelle Abraham"],["Genèse 15","L'alliance de Dieu avec Abraham"],["Genèse 22","Abraham et Isaac"],["Genèse 45","Joseph pardonne à ses frères"]]},
+{t:"L'Exode et l'histoire d'Israël",v:"Josué 1.9",d:[
+["Exode 3","Dieu parle à Moïse dans le buisson ardent"],["Exode 12","La Pâque"],["Exode 14","La traversée de la mer Rouge"],["Exode 20","Les dix commandements"],["Josué 1","« Sois fort et courageux »"],["Ruth 1","Ruth reste fidèle à Naomi"],["1 Samuel 17","David et Goliath"]]},
+{t:"Les Psaumes",v:"Psaume 23.1",d:[
+["Psaume 1","L'homme qui aime la loi de Dieu"],["Psaume 8","La grandeur de Dieu et la place de l'homme"],["Psaume 19","Dieu parle par la création et par sa Parole"],["Psaume 23","L'Éternel est mon berger"],["Psaume 51","Une prière de repentance"],["Psaume 91","Sous la protection de Dieu"],["Psaume 119.1-32","La valeur de la Parole de Dieu"]]},
+{t:"Les Proverbes",v:"Proverbes 3.5-6",d:[
+["Proverbes 1","Le respect de Dieu, début de la sagesse"],["Proverbes 2","Chercher la sagesse"],["Proverbes 3","Faire confiance à Dieu de tout son cœur"],["Proverbes 4","Garder son cœur"],["Proverbes 10","Les paroles et le travail"],["Proverbes 15","La réponse douce"],["Proverbes 16","Les projets et l'humilité"]]},
+{t:"Matthieu",v:"Matthieu 6.33",d:[
+["Matthieu 5","Les Béatitudes"],["Matthieu 6","Le Notre Père et ne pas s'inquiéter"],["Matthieu 7","Les deux maisons : écouter et pratiquer"],["Matthieu 11","« Venez à moi »"],["Matthieu 22","Le plus grand commandement"],["Matthieu 25","Les talents et le jugement dernier"],["Matthieu 28","La résurrection et l'ordre d'aller vers tous"]]},
+{t:"Les Actes des apôtres",v:"Actes 1.8",d:[
+["Actes 1","La promesse du Saint-Esprit"],["Actes 2","La Pentecôte"],["Actes 4","Le courage devant l'opposition"],["Actes 9","La conversion de Paul"],["Actes 10","Pierre chez Corneille"],["Actes 16","Paul et Silas en prison"],["Actes 28","Paul arrive à Rome"]]},
+{t:"Romains",v:"Romains 10.9",d:[
+["Romains 3","Tous ont péché, le salut est offert par la foi"],["Romains 5","La paix avec Dieu"],["Romains 6","Libéré du péché"],["Romains 8","La vie par l'Esprit"],["Romains 10","Le salut pour tous ceux qui croient"],["Romains 12","Une vie offerte à Dieu"],["Romains 14","Ne pas juger son frère"]]},
+{t:"Éphésiens et Philippiens",v:"Éphésiens 2.8-9",d:[
+["Éphésiens 1","Ce que Dieu t'a donné en Christ"],["Éphésiens 2","Sauvé par grâce"],["Éphésiens 3","L'amour du Christ"],["Éphésiens 4","L'unité de l'Église"],["Éphésiens 5","Marcher dans l'amour"],["Éphésiens 6","L'armure de Dieu"],["Philippiens 4","La joie et la paix"]]},
+{t:"1 Jean et la fin de la Bible",v:"1 Jean 1.9",d:[
+["1 Jean 1","Marcher dans la lumière, confesser ses péchés"],["1 Jean 2","Connaître Dieu et garder ses commandements"],["1 Jean 3","Enfants de Dieu"],["1 Jean 4","Dieu est amour"],["1 Jean 5","La certitude de la vie éternelle"],["Jacques 1","Mettre la Parole en pratique"],["Apocalypse 21","Le nouveau ciel et la nouvelle terre"]]}
+];
+const AC=['#1e5aa8','#2a7fb8','#1f9d9a','#2e8b57','#6f9e1f','#c9a227','#e08a1e','#d9573b','#c2335a','#8e3fb0','#5b4bc4','#3a5fcf'];
+const KEY='lecture-biblique-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const k=(w,d)=>w+'-'+d;
+const $=id=>document.getElementById(id);
+const wkDone=w=>W[w].d.every((_,d)=>S[k(w,d)]);
+function nextOne(){for(let w=0;w<12;w++)for(let d=0;d<7;d++)if(!S[k(w,d)])return [w,d];return null}
+let cur=(nextOne()||[11])[0],lastCur=-1,just=null;
+
+// croix 3D : 17 couches empilées
+(function(){const c=$('cross');for(let z=-8;z<=8;z++){const i=document.createElement('i');
+  const l=48+Math.round((z+8)*1.6);i.style.setProperty('--c','hsl(43,88%,'+l+'%)');i.style.transform='translateZ('+z+'px)';c.appendChild(i)}})();
+function burst(){try{$('cross').animate([{transform:'rotateX(-12deg) rotateY(0)'},{transform:'rotateX(-12deg) rotateY(720deg)'}],{duration:1300,easing:'ease-out'})}catch(e){}}
+function confetti(){const d=document.createElement('div');d.className='conf';
+  const cols=['#e8b020','#2e8b57','#1e5aa8','#d9573b','#8e3fb0','#fff'];
+  for(let i=0;i<36;i++){const s=document.createElement('span');s.style.left=Math.random()*100+'%';s.style.background=cols[i%6];
+    s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=Math.random()*.4+'s';d.appendChild(s)}
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
+function toggle(key,w){const was=w!==undefined&&wkDone(w);
+  if(S[key]){delete S[key]}else{S[key]=1;just=key;burst();if(w!==undefined&&!was&&wkDone(w))confetti()}
+  save();render()}
+
+function render(){
+  const nx=nextOne(),wrap=$('wrap');
+  wrap.style.setProperty('--ac',AC[cur]);
+  const N=$('next');
+  if(nx){const [w,d]=nx,p=W[w].d[d];
+    N.style.setProperty('--nac',AC[w]);
+    N.innerHTML=`<small>Prochaine lecture - Jour ${w*7+d+1} sur 84</small><h2>${p[0]}</h2><div>${p[1]}</div><button id="done">C'est lu</button>`;
+    $('done').onclick=()=>{cur=w;toggle(k(w,d),w)};
+  }else{N.style.setProperty('--nac','#2e8b57');N.innerHTML=`<h2>Bravo, les 12 semaines sont terminées</h2><div>Tu peux continuer avec Marc, Luc, 1 Corinthiens 13, Hébreux 11 ou relire Jean.</div>`}
+  const T=$('tabs');T.innerHTML='';
+  W.forEach((x,w)=>{const b=document.createElement('button');b.className='tab'+(w===cur?' on':'');
+    b.style.setProperty('--c',wkDone(w)?'#2e7d32':AC[w]);b.textContent='S'+(w+1)+(wkDone(w)?' ✓':'');
+    b.onclick=()=>{cur=w;render()};T.appendChild(b)});
+  const x=W[cur],box=$('wk');
+  box.className='wk'+(lastCur!==cur?' flip':'');lastCur=cur;
+  box.innerHTML=`<h3>Semaine ${cur+1} : ${x.t}</h3>`;
+  const v=document.createElement('label');v.className='verse';
+  v.innerHTML=`<input type="checkbox" ${S['v'+cur]?'checked':''}><div><b>Verset à retenir : ${x.v}</b><small>Cherche-le dans ta Bible, recopie-le et apprends-le par cœur.</small></div>`;
+  v.querySelector('input').onchange=()=>toggle('v'+cur);box.appendChild(v);
+  x.d.forEach((p,d)=>{const key=k(cur,d);
+    const r=document.createElement('label');
+    r.className='row'+(S[key]?' done':'')+(nx&&nx[0]===cur&&nx[1]===d?' cur':'')+(just===key?' just':'');
+    r.innerHTML=`<input type="checkbox" ${S[key]?'checked':''}><span class="n">Jour ${cur*7+d+1}</span><div class="t"><b>${p[0]}</b><small>${p[1]}</small></div>`;
+    r.querySelector('input').onchange=()=>toggle(key,cur);box.appendChild(r)});
+  just=null;
+  let done=0,sd=0;for(let w=0;w<12;w++)for(let d=0;d<7;d++)if(S[k(w,d)]){done++;if(w===cur)sd++}
+  let vs=0;for(let w=0;w<12;w++)if(S['v'+w])vs++;
+  const pc=Math.round(100*done/84),ps=Math.round(100*sd/7);
+  $('pTot').textContent=pc+' %';$('bTot').style.width=pc+'%';
+  $('pSem').textContent=ps+' %';$('bSem').style.width=ps+'%';
+  $('cnt').textContent=done;$('vcnt').textContent=vs;
+}
+// inclinaison 3D de la carte « Prochaine lecture »
+(function(){const n=$('next');
+  const mv=e=>{const r=n.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    n.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)'};
+  n.addEventListener('pointermove',mv);
+  ['pointerleave','pointerup','pointercancel'].forEach(t=>n.addEventListener(t,()=>{n.style.transform=''}))})();
+$('reset').onclick=function(){if(this.dataset.ok){S={};save();this.dataset.ok='';this.textContent='Tout remettre à zéro';cur=0;lastCur=-1;render()}else{this.dataset.ok='1';this.textContent='Appuie encore pour confirmer'}};
+render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("bible-sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
